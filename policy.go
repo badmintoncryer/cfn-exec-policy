@@ -33,6 +33,7 @@ const (
 	srcSchema   = "schema handlers"
 	srcMeasured = "hand-written (measured)"
 	srcGap      = "missing from the schema (measured)"
+	srcValidate = "pre-deployment validation"
 	srcFallback = "service wildcard (no handlers in the schema)"
 	srcCustom   = "custom resource"
 	srcNested   = "nested stack"
@@ -117,6 +118,13 @@ func requiredActions(tbl *Table, tpls []*Template, passCond bool, note func(stri
 			if g := schemaGaps[r.Type]; len(g) > 0 {
 				why.Source = srcGap
 				add(g...)
+			}
+			if len(as) > 0 && strings.HasPrefix(r.Type, "AWS::") {
+				// Only AWS types count against service quotas; an unknown type gets nothing.
+				why.Source = srcValidate
+				add(validationReads...)
+				add(validationReadsFor[r.Type]...)
+				add(validationReadsIn[namespace(r.Type)]...)
 			}
 			if r.Type == "AWS::CloudFormation::Stack" {
 				// The nested template URL, and the change sets CloudFormation drives nested
@@ -286,6 +294,34 @@ var schemaGaps = map[string][]string{
 	// by EFS's service-linked role, so delete needs nothing more.
 	"AWS::EFS::MountTarget": {"ec2:CreateNetworkInterface", "ec2:DescribeNetworkInterfaces", "ec2:DescribeSubnets"},
 }
+
+// validationReads are what CloudFormation's checks before a deployment read with the
+// execution role (calls invokedBy hooks.cloudformation.amazonaws.com). Without them a
+// check is skipped silently: a change set that would exceed the VPC quota got no
+// warning until servicequotas:GetServiceQuota was granted (measured 2026-12-18). The
+// user guide lists the reads under "Validate stack deployments" without saying which
+// type needs which, so the two reads every service's quota check may use go on every
+// AWS type, and the rest only on the types that were seen to read them.
+var validationReads = []string{"cloudwatch:GetMetricData", "servicequotas:GetServiceQuota"}
+
+// validationReadsFor are the type-specific reads, measured with one change set per type
+// on 2026-12-18 (an IAM role read the account summary, a function the Lambda account
+// settings and its role; buckets, tables, queues, topics, log groups, instances, keys,
+// repositories and clusters read nothing more), plus the change set checks the user
+// guide lists by type: a bucket or repository being deleted must be empty, and a
+// recorder must not clash with the account's.
+var validationReadsFor = map[string][]string{
+	"AWS::Config::ConfigurationRecorder": {"config:ListConfigurationRecorders"},
+	"AWS::EC2::SecurityGroup":            {"ec2:DescribeSecurityGroups"},
+	"AWS::ECR::Repository":               {"ecr:ListImages"},
+	"AWS::Lambda::Function": {"lambda:GetAccountSettings", "iam:GetRole",
+		"iam:ListAttachedRolePolicies", "iam:ListRolePolicies"},
+	"AWS::S3::Bucket": {"s3:ListBucket"},
+}
+
+// validationReadsIn are the reads every type of a namespace needs: IAM's quotas
+// (roles, policies, users, groups, instance profiles) come from the account summary.
+var validationReadsIn = map[string][]string{"AWS::IAM": {"iam:GetAccountSummary"}}
 
 // passRole prefixes a token meaning "iam:PassRole, only to this service":
 // "iam:PassRole>lambda.amazonaws.com". Documents turns tokens into one statement

@@ -29,7 +29,8 @@ var mcpTools = []mcpTool{
 		Name: "exec_policy_explain",
 		Description: "List the IAM actions the CloudFormation execution role needs to deploy a synthesized AWS CDK app " +
 			"(or CloudFormation templates), and for each action the resources that need it and why: schema handler " +
-			"permissions, a hand-written (measured) row, a <service>:* fallback for a type with no measured permissions, " +
+			"permissions, a hand-written (measured) row, an action missing from the schema (measured), a read for the " +
+			"checks CloudFormation runs before a deployment, a <service>:* fallback for a type with no measured permissions, " +
 			"a custom resource, a nested stack, an SSM parameter type or a dynamic reference. Offline, no AWS credentials. " +
 			"Run `cdk synth` first.",
 		InputSchema: mcpInputs(nil),
