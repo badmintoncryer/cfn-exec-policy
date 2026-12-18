@@ -716,3 +716,46 @@ func TestExplain(t *testing.T) {
 		t.Errorf("json:\n%s", b.String())
 	}
 }
+
+func TestValidationReads(t *testing.T) {
+	actions, _ := generate(t, "testdata/validation.yaml")
+	for _, want := range append(slices.Clone(validationReads), "s3:ListBucket", "iam:GetAccountSummary") {
+		if !Covered(want, actions) {
+			t.Errorf("missing %s", want)
+		}
+	}
+	tbl, err := LoadTable(false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tpls, err := LoadInputs([]string{"testdata/validation.yaml"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	by := Explain(tbl, tpls, false)
+	if w := by["iam:GetAccountSummary"]; len(w) != 1 || w[0].Source != srcValidate || w[0].Type != "AWS::IAM::Role" {
+		t.Errorf("iam:GetAccountSummary: %v, want the role under %q", w, srcValidate)
+	}
+	if w := by["servicequotas:GetServiceQuota"]; len(w) != 2 {
+		t.Errorf("servicequotas:GetServiceQuota: %v, want the bucket and the role", w)
+	}
+	// Type-specific reads stay with their types.
+	bucketOnly, err := LoadInputs([]string{"testdata/validation.yaml"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	delete(bucketOnly[0].Resources, "Role")
+	if got, _, _ := RequiredActions(tbl, bucketOnly, false); Covered("iam:GetAccountSummary", got) {
+		t.Errorf("a bucket alone got iam:GetAccountSummary")
+	}
+	// A template of unknown types only gets no validation reads.
+	unknown, err := LoadInputs([]string{"testdata/validation.yaml"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	delete(unknown[0].Resources, "Bucket")
+	delete(unknown[0].Resources, "Role")
+	if got, _, _ := RequiredActions(tbl, unknown, false); len(got) > 0 {
+		t.Errorf("unknown type only: got %v, want nothing", got)
+	}
+}
