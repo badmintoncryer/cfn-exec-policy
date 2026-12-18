@@ -171,6 +171,53 @@ func TestHandWrittenOnlyForTypesWithoutHandlers(t *testing.T) {
 	}
 }
 
+func TestSchemaGaps(t *testing.T) {
+	actions, warnings := generate(t, "testdata/schemagap.yaml")
+	for _, want := range []string{"elasticfilesystem:CreateMountTarget", "ec2:CreateNetworkInterface"} {
+		if !Covered(want, actions) {
+			t.Errorf("missing %s", want)
+		}
+	}
+	if len(warnings) > 0 {
+		t.Errorf("unexpected warnings: %q", warnings)
+	}
+	tbl, err := LoadTable(false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tpls, err := LoadInputs([]string{"testdata/schemagap.yaml"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	by := Explain(tbl, tpls, false)
+	if w := by["ec2:CreateNetworkInterface"]; len(w) != 1 || w[0].Source != srcGap {
+		t.Errorf("ec2:CreateNetworkInterface: %v, want one %q source", w, srcGap)
+	}
+}
+
+// A gap row adds to the schema's handlers, so the type must have them (else it
+// belongs in handWritten), and the row must go once the schema lists all of it.
+func TestSchemaGapsStillMissingFromSchema(t *testing.T) {
+	tbl, err := LoadTable(false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for typ, gap := range schemaGaps {
+		have := tbl.Types[typ]
+		if have == nil {
+			t.Errorf("%s has no handler permissions in the schema; move its row to handWritten", typ)
+			continue
+		}
+		missing := false
+		for _, a := range gap {
+			missing = missing || !slices.Contains(have, a)
+		}
+		if !missing {
+			t.Errorf("the schema now lists all of %s's gap row; drop it", typ)
+		}
+	}
+}
+
 type fakeCFN struct {
 	templates map[string]string
 	nested    map[string][]string

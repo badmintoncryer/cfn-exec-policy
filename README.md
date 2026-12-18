@@ -49,7 +49,7 @@ something, so the deploy fails fast instead of mid-rollout. Re-run
 
 | Command | What it does | Needs AWS credentials |
 |---|---|---|
-| `generate [inputs]` | Print the policy document(s). `--format terraform` prints `aws_iam_policy` resources (one per part) and `--format cdk` a TypeScript function that creates `ManagedPolicy`s, for teams that keep IAM in code instead of running `apply`. With `--explain`, print instead, per action, the resources that need it and why: schema handlers, a hand-written (measured) row, the `<service>:*` fallback, a custom resource, a nested stack, an SSM parameter type or a dynamic reference (`--format json` for other tools) | no |
+| `generate [inputs]` | Print the policy document(s). `--format terraform` prints `aws_iam_policy` resources (one per part) and `--format cdk` a TypeScript function that creates `ManagedPolicy`s, for teams that keep IAM in code instead of running `apply`. With `--explain`, print instead, per action, the resources that need it and why: schema handlers, a hand-written (measured) row, an action missing from the schema (measured), the `<service>:*` fallback, a custom resource, a nested stack, an SSM parameter type or a dynamic reference (`--format json` for other tools) | no |
 | `check [inputs]` | Exit 1 if the managed policy is missing actions your templates need — put it in CI before `cdk deploy`. It reads the policy by name; it does not verify the exec role has it attached | yes (read-only) |
 | `diff --base <path> [inputs]` | Print the permissions a change adds or drops, compared with another `cdk.out` (or template), e.g. one synthesized from `main`. See [In pull requests](#in-pull-requests) | no |
 | `apply [inputs]` | Create or update the managed policy, print the `cdk bootstrap` command | yes |
@@ -381,6 +381,9 @@ permissions, so updates, replacements, rollbacks and deletes all work.
   `AWS::Route53::RecordSetGroup`) use a hand-written list; the rest (e.g.
   `AWS::AppMesh::Mesh`) get `<service>:*` plus `iam:PassRole` and a warning.
   Progress: [#5](https://github.com/badmintoncryer/cfn-exec-policy/issues/5).
+- Some schemas leave out an action their handlers call with the execution role.
+  Those found on a real deploy are added on top of the schema (for example
+  `ec2:CreateNetworkInterface` for `AWS::EFS::MountTarget`).
 - Custom resources get `lambda:InvokeFunction` / `sns:Publish`; dynamic
   references and SSM parameter types get the matching `ssm`, `secretsmanager`
   and `kms` reads.

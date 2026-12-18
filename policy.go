@@ -32,6 +32,7 @@ type Why struct {
 const (
 	srcSchema   = "schema handlers"
 	srcMeasured = "hand-written (measured)"
+	srcGap      = "missing from the schema (measured)"
 	srcFallback = "service wildcard (no handlers in the schema)"
 	srcCustom   = "custom resource"
 	srcNested   = "nested stack"
@@ -112,6 +113,10 @@ func requiredActions(tbl *Table, tpls []*Template, passCond bool, note func(stri
 					add(a)
 					warn("%s is not in the --pass-role-condition map; iam:PassRole stays unconditioned", r.Type)
 				}
+			}
+			if g := schemaGaps[r.Type]; len(g) > 0 {
+				why.Source = srcGap
+				add(g...)
 			}
 			if r.Type == "AWS::CloudFormation::Stack" {
 				// The nested template URL, and the change sets CloudFormation drives nested
@@ -267,6 +272,19 @@ var handWritten = map[string][]string{
 		"es:DescribeElasticsearchDomain", "es:ListTags", "es:RemoveTags", "iam:PassRole"},
 	"AWS::FSx::FileSystem": {"fsx:CreateFileSystem", "fsx:DeleteFileSystem", "fsx:DescribeFileSystems",
 		"fsx:TagResource", "fsx:UntagResource", "fsx:UpdateFileSystem"},
+}
+
+// schemaGaps adds actions that a type's handlers call with the execution role but
+// its schema leaves out. Unlike handWritten, the row is added to the schema's list,
+// not used instead of it. Each row was a denial on a real deploy (CloudTrail
+// errorCode AccessDenied or Client.UnauthorizedOperation for the execution role's
+// session); actions the service's API reference also requires are included.
+var schemaGaps = map[string][]string{
+	// CreateMountTarget makes the mount target's network interface with the caller's
+	// credentials (denied on a deploy 2026-12-18). The EFS API reference also requires
+	// ec2:DescribeSubnets and ec2:DescribeNetworkInterfaces. The interface is deleted
+	// by EFS's service-linked role, so delete needs nothing more.
+	"AWS::EFS::MountTarget": {"ec2:CreateNetworkInterface", "ec2:DescribeNetworkInterfaces", "ec2:DescribeSubnets"},
 }
 
 // passRole prefixes a token meaning "iam:PassRole, only to this service":

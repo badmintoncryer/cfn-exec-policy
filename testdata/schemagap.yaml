@@ -1,0 +1,4 @@
+Resources:
+  Target:
+    Type: AWS::EFS::MountTarget
+    Properties: { FileSystemId: fs-12345678, SubnetId: subnet-12345678, SecurityGroups: [sg-12345678] }
