@@ -40,7 +40,7 @@ CIでは`npx cfn-exec-policy check`を使います。ポリシーに足りない
 
 | コマンド | すること | AWSの認証情報 |
 |---|---|---|
-| `generate [入力]` | ポリシーのJSONを表示する。`--format terraform`で`aws_iam_policy`リソース（パートごとに1つ）を、`--format cdk`で`ManagedPolicy`を作るTypeScriptの関数を出力する。`apply`を使わず、IAMをコードで管理するチーム向け。`--explain`を付けると、代わりにアクションごとに、それを必要とするリソースと理由（スキーマのハンドラー、手で測った行、`<サービス>:*`での補完、カスタムリソース、ネストスタック、SSMパラメータ型、動的参照）を表示する。`--format json`でJSONにもできる | 不要 |
+| `generate [入力]` | ポリシーのJSONを表示する。`--format terraform`で`aws_iam_policy`リソース（パートごとに1つ）を、`--format cdk`で`ManagedPolicy`を作るTypeScriptの関数を出力する。`apply`を使わず、IAMをコードで管理するチーム向け。`--explain`を付けると、代わりにアクションごとに、それを必要とするリソースと理由（スキーマのハンドラー、手で測った行、スキーマに無く測って足したアクション、`<サービス>:*`での補完、カスタムリソース、ネストスタック、SSMパラメータ型、動的参照）を表示する。`--format json`でJSONにもできる | 不要 |
 | `check [入力]` | テンプレートに要る権限が管理ポリシーに足りなければ、終了コード1で終わる。`cdk deploy`の前にCIで実行する。ポリシーは名前で読むだけで、実行ロールに付いているかまでは確かめない | 要（読み取りのみ） |
 | `diff --base <パス> [入力]` | 別の`cdk.out`（またはテンプレート）、たとえば`main`からsynthしたものと比べて、変更で増える権限と要らなくなる権限を表示する。[プルリクエストで使う](#プルリクエストで使う)を参照 | 不要 |
 | `apply [入力]` | 管理ポリシーを作成または更新し、`cdk bootstrap`のコマンドを表示する | 要 |
@@ -250,6 +250,7 @@ CloudFormationは、リソース型ごとにスキーマを公開しています
 - `apply`は、ポリシーにすでにあるアクションを**消しません**。同じアカウントとリージョンにbootstrapしたアプリは、すべて1つの実行ロールを共有するためです。このポリシーをこのアプリしか使わないとわかっているときは、`--prune`を付けます。`--prune`でポリシーの分割数が減った場合、余った`cfn-exec-policy-N`は中身を空にします（新しいARNの一覧で`cdk bootstrap`をやり直すまでは、実行ロールに付いたままです）。
 - タグの付け外しに要る権限は、スキーマのタグ用の欄からも足します。CDKの`Tags.of()`やスタックのタグで、タグを変えたり外したりしても通ります。
 - スキーマにハンドラの権限が書かれていないリソース型が、全体の6%ほどあります。実際のアカウントで測った型（`AWS::DocDB::DBCluster`、`AWS::LakeFormation::Permissions`、`AWS::Route53::RecordSetGroup`など）は、手で書いた一覧を使います。それ以外（`AWS::AppMesh::Mesh`など）には`<サービス>:*`と`iam:PassRole`を付けて、警告を出します。進み具合は [#5](https://github.com/badmintoncryer/cfn-exec-policy/issues/5) にあります。
+- ハンドラが実行ロールで呼ぶのに、スキーマに書かれていないアクションもあります。実際のデプロイで見つけたものは、スキーマの権限に足します（`AWS::EFS::MountTarget`の`ec2:CreateNetworkInterface`など）。
 - カスタムリソースには`lambda:InvokeFunction`と`sns:Publish`を付けます。動的参照とSSMパラメータ型には、それぞれ対応する`ssm`・`secretsmanager`・`kms`の読み取り権限を付けます。
 - `iam:PassRole`は、`iam:PassedToService`の条件を付けずに、`*`に対して許可します（スキーマに書かれている場合と、`<サービス>:*`で補う場合）。`--pass-role-condition`を付けると、テンプレートがロールを渡すサービスだけに絞ります。対象は、実際のアカウントで確かめた型（Lambda、Step Functions、EventBridgeのルール、ECS、S3のレプリケーション、API Gateway）です。ロールを渡すほかの型がテンプレートにあると、`iam:PassRole`は条件なしのまま残り、その型を警告で示します。
 - アクションはすべてのリージョンで許可します。`--region-condition`を付けると、スタックのリージョン（`cdk.out`から読みます。環境を指定しないスタックとテンプレートファイルは`AWS_REGION`、`check`と`apply`ではCLIのリージョン）と`us-east-1`だけを許す`aws:RequestedRegion`の条件を付けます。`us-east-1`は、IAM、CloudFront、Route 53などのグローバルなサービスがリクエストを受けるリージョンです。ポリシーはアカウントの全リージョンで共有されるので、`apply`はポリシーにすでにあるリージョンを残します。ポリシーにまだリージョンの条件がなければ、ほかのリージョンのbootstrapが使っているかもしれないので、`--prune`を付けない限り止まります。足りないリージョンは`check`が示します。実際のアカウントではまだ確かめていません。`us-east-1`以外の別リージョンを呼ぶリソースはデプロイに失敗します。
