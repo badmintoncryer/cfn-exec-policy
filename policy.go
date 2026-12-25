@@ -102,22 +102,25 @@ func requiredActions(tbl *Table, tpls []*Template, passCond bool, note func(stri
 				}
 				warn("%s is unknown; no permissions granted for it", r.Type)
 			}
-			for _, a := range as {
-				switch {
-				case a != "iam:PassRole" || !passCond:
-					add(a)
-				case passedToService[r.Type] != nil:
-					for _, svc := range passedToService[r.Type] {
-						add(passRole + svc)
+			grant := func(as []string) {
+				for _, a := range as {
+					switch {
+					case a != "iam:PassRole" || !passCond:
+						add(a)
+					case passedToService[r.Type] != nil:
+						for _, svc := range passedToService[r.Type] {
+							add(passRole + svc)
+						}
+					default:
+						add(a)
+						warn("%s is not in the --pass-role-condition map; iam:PassRole stays unconditioned", r.Type)
 					}
-				default:
-					add(a)
-					warn("%s is not in the --pass-role-condition map; iam:PassRole stays unconditioned", r.Type)
 				}
 			}
+			grant(as)
 			if g := schemaGaps[r.Type]; len(g) > 0 {
 				why.Source = srcGap
-				add(g...)
+				grant(g)
 			}
 			if len(as) > 0 && strings.HasPrefix(r.Type, "AWS::") {
 				// Only AWS types count against service quotas; an unknown type gets nothing.
@@ -256,28 +259,18 @@ type PolicyDocument struct {
 // references are left out: RequiredActions adds those from the template. Measured
 // 2026-10-06 (#5).
 var handWritten = map[string][]string{
-	"AWS::CloudFormation::WaitConditionHandle": {},
-	"AWS::IAM::UserToGroupAddition":            {"iam:AddUserToGroup", "iam:RemoveUserFromGroup"},
-	"AWS::CloudFormation::Macro":               {"iam:PassRole"},
-	"AWS::DocDB::DBCluster": {"rds:AddTagsToResource", "rds:CreateDBCluster", "rds:DeleteDBCluster",
-		"rds:DescribeDBClusters", "rds:ModifyDBCluster", "rds:RemoveTagsFromResource"},
+	"AWS::CloudFormation::WaitConditionHandle":         {},
+	"AWS::IAM::UserToGroupAddition":                    {"iam:AddUserToGroup", "iam:RemoveUserFromGroup"},
+	"AWS::CloudFormation::Macro":                       {"iam:PassRole"},
 	"AWS::ElasticLoadBalancingV2::ListenerCertificate": {"elasticloadbalancing:AddListenerCertificates", "elasticloadbalancing:RemoveListenerCertificates"},
 	"AWS::KinesisAnalyticsV2::ApplicationCloudWatchLoggingOption": {"kinesisanalytics:AddApplicationCloudWatchLoggingOption",
 		"kinesisanalytics:DeleteApplicationCloudWatchLoggingOption", "kinesisanalytics:DescribeApplication", "kinesisanalytics:UpdateApplication"},
-	"AWS::LakeFormation::DataLakeSettings": {"lakeformation:GetDataLakeSettings", "lakeformation:PutDataLakeSettings"},
-	// Lake Formation checks the Glue resource with the caller's credentials (not in CloudTrail).
-	// glue:GetTable is for TableResource grants, which bench did not exercise.
-	"AWS::LakeFormation::Permissions": {"glue:GetDatabase", "glue:GetTable", "lakeformation:GrantPermissions", "lakeformation:RevokePermissions"},
 	"AWS::MediaLive::Channel": {"iam:PassRole", "medialive:CreateChannel", "medialive:CreateTags", "medialive:DeleteChannel",
 		"medialive:DeleteTags", "medialive:DescribeChannel", "medialive:UpdateChannel"},
 	"AWS::CloudFormation::WaitCondition": {},
 	"AWS::Route53::RecordSetGroup":       {"route53:ChangeResourceRecordSets", "route53:GetChange", "route53:GetHostedZone"},
 	// Hourly-billed types (#9), measured 2026-10-08. Tag actions not exercised on bench
 	// come from the IAM docs.
-	"AWS::DocDB::DBInstance": {"rds:AddTagsToResource", "rds:CreateDBInstance", "rds:DeleteDBInstance",
-		"rds:DescribeDBInstances", "rds:ListTagsForResource", "rds:ModifyDBInstance", "rds:RemoveTagsFromResource"},
-	"AWS::Elasticsearch::Domain": {"es:AddTags", "es:CreateElasticsearchDomain", "es:DeleteElasticsearchDomain",
-		"es:DescribeElasticsearchDomain", "es:ListTags", "es:RemoveTags", "iam:PassRole"},
 	"AWS::FSx::FileSystem": {"fsx:CreateFileSystem", "fsx:DeleteFileSystem", "fsx:DescribeFileSystems",
 		"fsx:TagResource", "fsx:UntagResource", "fsx:UpdateFileSystem"},
 }
@@ -286,13 +279,20 @@ var handWritten = map[string][]string{
 // its schema leaves out. Unlike handWritten, the row is added to the schema's list,
 // not used instead of it. Each row was a denial on a real deploy (CloudTrail
 // errorCode AccessDenied or Client.UnauthorizedOperation for the execution role's
-// session); actions the service's API reference also requires are included.
+// session); actions the service's API reference also requires are included. The
+// exception is iam:PassRole for a type that takes a role ARN, which CloudTrail never
+// shows, so it comes from the service's documentation instead.
 var schemaGaps = map[string][]string{
 	// CreateMountTarget makes the mount target's network interface with the caller's
 	// credentials (denied on a deploy 2026-12-18). The EFS API reference also requires
 	// ec2:DescribeSubnets and ec2:DescribeNetworkInterfaces. The interface is deleted
 	// by EFS's service-linked role, so delete needs nothing more.
 	"AWS::EFS::MountTarget": {"ec2:CreateNetworkInterface", "ec2:DescribeNetworkInterfaces", "ec2:DescribeSubnets"},
+	// The domain takes a role ARN (CognitoOptions.RoleArn), and passing it needs
+	// iam:PassRole, which CloudTrail never shows. It was in the measured row (#9) and
+	// the OpenSearch Service guide's Cognito authentication page requires it; the
+	// schema's handlers leave it out.
+	"AWS::Elasticsearch::Domain": {"iam:PassRole"},
 }
 
 // validationReads are what CloudFormation's checks before a deployment read with the
