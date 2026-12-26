@@ -195,6 +195,25 @@ func TestSchemaGaps(t *testing.T) {
 	}
 }
 
+// A gap row's iam:PassRole is treated like a schema one: bare without
+// --pass-role-condition, and with it still bare but warned about for a type not in
+// the map.
+func TestSchemaGapPassRole(t *testing.T) {
+	actions, warnings := generate(t, "testdata/schemagap-passrole.yaml")
+	for _, want := range []string{"es:CreateElasticsearchDomain", "iam:PassRole"} {
+		if !contains(actions, want) {
+			t.Errorf("missing %s: %v", want, actions)
+		}
+	}
+	if len(warnings) > 0 {
+		t.Errorf("unexpected warnings: %q", warnings)
+	}
+	actions, warnings = generateWith(t, true, "testdata/schemagap-passrole.yaml")
+	if !contains(actions, "iam:PassRole") || len(warnings) != 1 {
+		t.Errorf("an unmapped type must keep a bare iam:PassRole with a warning: %v %v", warnings, actions)
+	}
+}
+
 // A gap row adds to the schema's handlers, so the type must have them (else it
 // belongs in handWritten), and the row must go once the schema lists all of it.
 func TestSchemaGapsStillMissingFromSchema(t *testing.T) {

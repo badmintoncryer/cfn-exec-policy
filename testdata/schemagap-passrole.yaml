@@ -1,0 +1,4 @@
+Resources:
+  Domain:
+    Type: AWS::Elasticsearch::Domain
+    Properties: { ElasticsearchVersion: "7.10" }

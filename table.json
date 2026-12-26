@@ -45,6 +45,97 @@
    "kms:GenerateDataKey",
    "kms:ListAliases"
   ],
+  "AWS::APIPortal::DiscoveryConfiguration": [
+   "apiportal:DeleteDiscoveryConfiguration",
+   "apiportal:GetDiscoveryConfiguration",
+   "apiportal:PutDiscoveryConfiguration",
+   "apiportal:TagResource",
+   "apiportal:UntagResource",
+   "iam:CreateServiceLinkedRole"
+  ],
+  "AWS::APIPortal::DiscoveryEnablement": [
+   "apiportal:GetDiscoveryConfiguration",
+   "apiportal:GetOrganizationDiscoveryConfiguration",
+   "apiportal:ListDiscoveryStatuses",
+   "apiportal:StartDiscovery",
+   "apiportal:StopDiscovery",
+   "organizations:ListAWSServiceAccessForOrganization"
+  ],
+  "AWS::APIPortal::ManagedApi": [
+   "apiportal:CreateManagedApi",
+   "apiportal:DeleteManagedApi",
+   "apiportal:GetManagedApi",
+   "apiportal:TagResource",
+   "apiportal:UntagResource"
+  ],
+  "AWS::APIPortal::OrganizationDiscoveryConfiguration": [
+   "apiportal:DeleteOrganizationDiscoveryConfiguration",
+   "apiportal:GetOrganizationDiscoveryConfiguration",
+   "apiportal:PutOrganizationDiscoveryConfiguration",
+   "apiportal:TagResource",
+   "apiportal:UntagResource",
+   "iam:CreateServiceLinkedRole",
+   "organizations:ListAWSServiceAccessForOrganization"
+  ],
+  "AWS::APIPortal::Portal": [
+   "acm:DescribeCertificate",
+   "apiportal:CreatePortal",
+   "apiportal:DeletePortal",
+   "apiportal:GetPortal",
+   "apiportal:GetProduct",
+   "apiportal:TagResource",
+   "apiportal:UntagResource",
+   "apiportal:UpdatePortal",
+   "cognito-identity:DescribeIdentityPool",
+   "cognito-idp:DescribeUserPool",
+   "s3:GetObject"
+  ],
+  "AWS::APIPortal::PortalPublication": [
+   "apiportal:GetPortal",
+   "apiportal:UpdatePortalPublishStatus"
+  ],
+  "AWS::APIPortal::Product": [
+   "apiportal:CreateProduct",
+   "apiportal:DeleteProduct",
+   "apiportal:GetProduct",
+   "apiportal:TagResource",
+   "apiportal:UntagResource",
+   "apiportal:UpdateProduct"
+  ],
+  "AWS::APIPortal::ProductApiPage": [
+   "apiportal:CreateProductApiPage",
+   "apiportal:DeleteProductApiPage",
+   "apiportal:GetManagedApi",
+   "apiportal:GetProductApiPage",
+   "apiportal:ListProductApiPages",
+   "apiportal:TagResource",
+   "apiportal:UntagResource",
+   "apiportal:UpdateProductApiPage"
+  ],
+  "AWS::APIPortal::ProductDisplayOrder": [
+   "apiportal:GetProduct",
+   "apiportal:UpdateProduct"
+  ],
+  "AWS::APIPortal::ProductManagedApiAssociation": [
+   "apiportal:AssociateManagedApis",
+   "apiportal:DisassociateManagedApis",
+   "apiportal:ListManagedApis"
+  ],
+  "AWS::APIPortal::ProductPage": [
+   "apiportal:CreateProductPage",
+   "apiportal:DeleteProductPage",
+   "apiportal:GetProductPage",
+   "apiportal:TagResource",
+   "apiportal:UntagResource",
+   "apiportal:UpdateProductPage"
+  ],
+  "AWS::APIPortal::ProductSharingPolicy": [
+   "apiportal:DeleteProductSharingPolicy",
+   "apiportal:GetProductSharingPolicy",
+   "apiportal:PutProductSharingPolicy",
+   "apiportal:TagResource",
+   "apiportal:UntagResource"
+  ],
   "AWS::APS::AnomalyDetector": [
    "aps:CreateAnomalyDetector",
    "aps:DeleteAnomalyDetector",
@@ -205,8 +296,11 @@
    "account-access:ListTagsForResource",
    "account-access:TagResource",
    "account-access:UntagResource",
+   "account-access:UpdateApplication",
    "iam:CreateServiceLinkedRole",
    "kms:Decrypt",
+   "kms:DescribeKey",
+   "kms:GenerateDataKeyWithoutPlaintext",
    "organizations:DescribeOrganization",
    "organizations:ListAWSServiceAccessForOrganization",
    "sso:CreateApplication",
@@ -224,6 +318,14 @@
    "account-access:DeleteEntitlement",
    "account-access:GetEntitlement",
    "account-access:ListEntitlements"
+  ],
+  "AWS::AgentRegistry::Publisher": [
+   "agent-registry:CreatePublisher",
+   "agent-registry:DeletePublisher",
+   "agent-registry:GetPublisher",
+   "agent-registry:ListTagsForResource",
+   "agent-registry:TagResource",
+   "agent-registry:UntagResource"
   ],
   "AWS::AgentRegistry::Registry": [
    "agent-registry:CreateRegistry",
@@ -256,6 +358,7 @@
    "bedrock-agentcore:GetWorkloadAccessToken",
    "iam:PassRole",
    "kms:Decrypt",
+   "kms:GenerateDataKey",
    "secretsmanager:GetSecretValue"
   ],
   "AWS::AmazonMQ::Broker": [
@@ -366,6 +469,90 @@
    "amplify:TagResource",
    "amplify:UntagResource",
    "amplify:UpdateWebhook"
+  ],
+  "AWS::AmplifyGen3::App": [
+   "amplifygen3:CreateApp",
+   "amplifygen3:DeleteApp",
+   "amplifygen3:DeleteBackendFromApp",
+   "amplifygen3:DeleteEnvironmentVariables",
+   "amplifygen3:GetApp",
+   "amplifygen3:GetEnvironment",
+   "amplifygen3:ListEnvironmentVariables",
+   "amplifygen3:ListTagsForResource",
+   "amplifygen3:PutEnvironmentVariables",
+   "amplifygen3:TagResource",
+   "amplifygen3:UntagResource",
+   "amplifygen3:UpdateApp",
+   "amplifygen3:UpdateEnvironment",
+   "iam:AcquireRole",
+   "iam:GetRoleTemplateVersion",
+   "iam:PassRole",
+   "logs:CreateDelivery",
+   "logs:CreateLogGroup",
+   "logs:DeleteDelivery",
+   "logs:DeleteDeliveryDestination",
+   "logs:DeleteDeliverySource",
+   "logs:DescribeDeliveries",
+   "logs:PutDeliveryDestination",
+   "logs:PutDeliverySource",
+   "logs:PutRetentionPolicy",
+   "logs:UpdateDeliveryConfiguration"
+  ],
+  "AWS::AmplifyGen3::DomainAssociation": [
+   "amplifygen3:CreateDomainAssociation",
+   "amplifygen3:DeleteDomainAssociation",
+   "amplifygen3:GetDomainAssociation",
+   "amplifygen3:ListTagsForResource",
+   "amplifygen3:TagResource",
+   "amplifygen3:UntagResource",
+   "amplifygen3:UpdateDomainAssociation"
+  ],
+  "AWS::AmplifyGen3::Environment": [
+   "amplifygen3:CreateEnvironment",
+   "amplifygen3:DeleteEnvironment",
+   "amplifygen3:DeleteEnvironmentVariables",
+   "amplifygen3:GetEnvironment",
+   "amplifygen3:ListEnvironmentVariables",
+   "amplifygen3:ListTagsForResource",
+   "amplifygen3:PutEnvironmentVariables",
+   "amplifygen3:TagResource",
+   "amplifygen3:UntagResource",
+   "amplifygen3:UpdateEnvironment",
+   "iam:PassRole",
+   "logs:CreateDelivery",
+   "logs:CreateLogGroup",
+   "logs:DeleteDelivery",
+   "logs:DeleteDeliveryDestination",
+   "logs:DeleteDeliverySource",
+   "logs:DescribeDeliveries",
+   "logs:PutDeliveryDestination",
+   "logs:PutDeliverySource",
+   "logs:PutRetentionPolicy",
+   "logs:UpdateDeliveryConfiguration"
+  ],
+  "AWS::AmplifyGen3::IntegrationConfiguration": [
+   "amplifygen3:CreateIntegrationConfiguration",
+   "amplifygen3:DeleteIntegrationConfiguration",
+   "amplifygen3:GetIntegrationConfiguration",
+   "amplifygen3:ListTagsForResource",
+   "amplifygen3:TagResource",
+   "amplifygen3:UntagResource",
+   "amplifygen3:UpdateIntegrationConfiguration"
+  ],
+  "AWS::AmplifyGen3::IntegrationConnection": [
+   "amplifygen3:CreateIntegrationConnection",
+   "amplifygen3:DeleteIntegrationConnection",
+   "amplifygen3:GetIntegrationConnection"
+  ],
+  "AWS::AmplifyGen3::NetworkConnector": [
+   "amplifygen3:CreateNetworkConnector",
+   "amplifygen3:DeleteNetworkConnector",
+   "amplifygen3:GetNetworkConnector",
+   "amplifygen3:ListTagsForResource",
+   "amplifygen3:TagResource",
+   "amplifygen3:UntagResource",
+   "amplifygen3:UpdateNetworkConnector",
+   "iam:PassRole"
   ],
   "AWS::AmplifyUIBuilder::Component": [
    "amplify:GetApp",
@@ -1046,6 +1233,7 @@
    "appstream:StopImageBuilder",
    "appstream:TagResource",
    "appstream:UntagResource",
+   "appstream:UpdateImageBuilder",
    "iam:CreateServiceLinkedRole",
    "iam:DeleteServiceLinkedRole",
    "iam:GetServiceLinkedRoleDeletionStatus",
@@ -1058,7 +1246,8 @@
    "appstream:ListTagsForResource",
    "appstream:TagResource",
    "appstream:UntagResource",
-   "appstream:UpdateStack"
+   "appstream:UpdateStack",
+   "kms:DescribeKey"
   ],
   "AWS::AppStream::StackFleetAssociation": [
    "appstream:AssociateFleet",
@@ -1290,6 +1479,33 @@
    "iam:GetRole",
    "rum:BatchGetRumMetricDefinitions",
    "rum:GetAppMonitor"
+  ],
+  "AWS::Assurance::Environment": [
+   "assurance:CreateEnvironment",
+   "assurance:DeleteEnvironment",
+   "assurance:GetEnvironment",
+   "assurance:ListTagsForResource",
+   "assurance:TagResource",
+   "assurance:UntagResource",
+   "assurance:UpdateEnvironment",
+   "iam:CreateServiceLinkedRole",
+   "iam:DeleteRolePolicy",
+   "iam:PassRole",
+   "iam:PutRolePolicy",
+   "kms:Decrypt",
+   "kms:DescribeKey",
+   "kms:GenerateDataKey",
+   "kms:GenerateDataKeyWithoutPlaintext",
+   "kms:ReEncryptFrom",
+   "kms:ReEncryptTo",
+   "organizations:DescribeOrganization",
+   "organizations:ListAWSServiceAccessForOrganization",
+   "sso:CreateApplication",
+   "sso:DeleteApplication",
+   "sso:DescribeInstance",
+   "sso:PutApplicationAccessScope",
+   "sso:PutApplicationAuthenticationMethod",
+   "sso:PutApplicationGrant"
   ],
   "AWS::Athena::CapacityReservation": [
    "athena:CancelCapacityReservation",
@@ -1753,6 +1969,43 @@
    "backup:TagResource",
    "backup:UntagResource",
    "backup:UpdateTieringConfiguration"
+  ],
+  "AWS::BackupExternal::Appliance": [
+   "backup-external:CreateAppliance",
+   "backup-external:DeleteAppliance",
+   "backup-external:GetAppliance",
+   "backup-external:ListTags",
+   "backup-external:TagResource",
+   "backup-external:UntagResource",
+   "backup-external:UpdateAppliance",
+   "iam:PassRole"
+  ],
+  "AWS::BackupExternal::ApplianceNode": [
+   "backup-external:DeleteNode",
+   "backup-external:GetNode",
+   "backup-external:ListNodes",
+   "backup-external:ListTags",
+   "backup-external:TagResource",
+   "backup-external:UntagResource",
+   "backup-external:VerifyNodes",
+   "ec2:DescribeInstances"
+  ],
+  "AWS::BackupExternal::ResourceProvider": [
+   "backup-external:CreateResourceProvider",
+   "backup-external:DeleteResourceProvider",
+   "backup-external:GetResourceProvider",
+   "backup-external:ListTags",
+   "backup-external:TagResource",
+   "backup-external:UntagResource",
+   "backup-external:UpdateResourceProvider"
+  ],
+  "AWS::BackupExternal::ResourceTarget": [
+   "backup-external:DeleteResourceTarget",
+   "backup-external:GetResourceTarget",
+   "backup-external:ListTags",
+   "backup-external:TagResource",
+   "backup-external:UntagResource",
+   "backup-external:UpdateResourceTarget"
   ],
   "AWS::BackupGateway::Hypervisor": [
    "backup-gateway:DeleteHypervisor",
@@ -2272,12 +2525,30 @@
    "bedrock-agentcore:TagResource",
    "bedrock-agentcore:UntagResource",
    "bedrock-agentcore:UpdateGateway",
+   "ec2:CreateNetworkInterface",
+   "ec2:DescribeSecurityGroups",
+   "ec2:DescribeSubnets",
+   "ec2:DescribeVpcs",
+   "iam:CreateServiceLinkedRole",
    "iam:PassRole",
+   "iam:PassWorkloadIdentityTemplate",
    "kms:CreateGrant",
    "kms:Decrypt",
    "kms:DescribeKey",
    "kms:GenerateDataKey",
-   "kms:ListGrants"
+   "kms:ListGrants",
+   "s3:GetObject",
+   "secretsmanager:GetSecretValue",
+   "vpc-lattice:AssociateViaAWSService",
+   "vpc-lattice:CreateResourceConfiguration",
+   "vpc-lattice:CreateResourceGateway",
+   "vpc-lattice:CreateServiceNetworkResourceAssociation",
+   "vpc-lattice:DeleteResourceConfiguration",
+   "vpc-lattice:DeleteResourceGateway",
+   "vpc-lattice:DeleteServiceNetworkResourceAssociation",
+   "vpc-lattice:GetResourceConfiguration",
+   "vpc-lattice:GetServiceNetworkResourceAssociation",
+   "vpc-lattice:ListServiceNetworkResourceAssociations"
   ],
   "AWS::BedrockAgentCore::GatewayRateLimit": [
    "bedrock-agentcore:CreateGatewayRateLimit",
@@ -2445,7 +2716,8 @@
    "bedrock-agentcore:DeletePaymentConnector",
    "bedrock-agentcore:GetPaymentConnector",
    "bedrock-agentcore:GetPaymentCredentialProvider",
-   "bedrock-agentcore:UpdatePaymentConnector"
+   "bedrock-agentcore:UpdatePaymentConnector",
+   "iam:GetRole"
   ],
   "AWS::BedrockAgentCore::PaymentCredentialProvider": [
    "bedrock-agentcore:CreatePaymentCredentialProvider",
@@ -2484,8 +2756,14 @@
   ],
   "AWS::BedrockAgentCore::PolicyEngine": [
    "bedrock-agentcore:CreatePolicyEngine",
+   "bedrock-agentcore:CreateWorkloadIdentity",
    "bedrock-agentcore:DeletePolicyEngine",
+   "bedrock-agentcore:DeleteWorkloadIdentity",
+   "bedrock-agentcore:GetApiKeyCredentialProvider",
    "bedrock-agentcore:GetPolicyEngine",
+   "bedrock-agentcore:GetResourceApiKey",
+   "bedrock-agentcore:GetWorkloadAccessToken",
+   "bedrock-agentcore:GetWorkloadIdentity",
    "bedrock-agentcore:ListTagsForResource",
    "bedrock-agentcore:TagResource",
    "bedrock-agentcore:UntagResource",
@@ -2493,7 +2771,8 @@
    "kms:CreateGrant",
    "kms:Decrypt",
    "kms:DescribeKey",
-   "kms:GenerateDataKey"
+   "kms:GenerateDataKey",
+   "secretsmanager:GetSecretValue"
   ],
   "AWS::BedrockAgentCore::ResourcePolicy": [
    "bedrock-agentcore:DeleteResourcePolicy",
@@ -2521,11 +2800,14 @@
    "ec2:DescribeVpcs",
    "iam:CreateServiceLinkedRole",
    "iam:PassRole",
+   "iam:PassWorkloadIdentityTemplate",
    "kms:Decrypt",
    "s3:GetObject",
    "s3:GetObjectVersion",
+   "secretsmanager:GetSecretValue",
    "vpc-lattice:AssociateViaAWSService",
    "vpc-lattice:CreateServiceNetworkResourceAssociation",
+   "vpc-lattice:DeleteServiceNetworkResourceAssociation",
    "vpc-lattice:GetResourceConfiguration",
    "vpc-lattice:GetServiceNetworkResourceAssociation",
    "vpc-lattice:ListServiceNetworkResourceAssociations"
@@ -3157,6 +3439,26 @@
    "iam:CreateServiceLinkedRole",
    "ssm:StartSession"
   ],
+  "AWS::CloudExtensions::Profile": [
+   "cloudextensions:CreateProfile",
+   "cloudextensions:DeleteProfile",
+   "cloudextensions:GetProfile",
+   "cloudextensions:ListTagsForResource",
+   "cloudextensions:TagResource",
+   "cloudextensions:UntagResource",
+   "cloudextensions:UpdateProfile",
+   "iam:PassRole"
+  ],
+  "AWS::CloudExtensions::ProfileEntry": [
+   "cloudextensions:CreateProfileEntry",
+   "cloudextensions:DeleteProfileEntry",
+   "cloudextensions:GetProfileEntry",
+   "cloudextensions:ListTagsForResource",
+   "cloudextensions:TagResource",
+   "cloudextensions:UntagResource",
+   "cloudextensions:UpdateProfileEntry",
+   "iam:PassRole"
+  ],
   "AWS::CloudFormation::ChangeSet": [
    "cloudformation:CreateChangeSet",
    "cloudformation:DeleteChangeSet",
@@ -3168,6 +3470,8 @@
    "cloudformation:CreateGeneratedTemplate",
    "cloudformation:DeleteGeneratedTemplate",
    "cloudformation:DescribeGeneratedTemplate",
+   "cloudformation:DescribeStacks",
+   "cloudformation:GetTemplate",
    "cloudformation:UpdateGeneratedTemplate"
   ],
   "AWS::CloudFormation::GuardHook": [
@@ -3282,6 +3586,11 @@
    "cloudformation:DeactivateType",
    "cloudformation:DescribeType",
    "iam:PassRole"
+  ],
+  "AWS::CloudFormation::TypePolicy": [
+   "cloudformation:DeleteTypePolicy",
+   "cloudformation:GetTypePolicy",
+   "cloudformation:PutTypePolicy"
   ],
   "AWS::CloudFront::AnycastIpList": [
    "cloudfront:CreateAnycastIpList",
@@ -3610,6 +3919,11 @@
    "cloudwatch:UntagResource",
    "cloudwatch:UpdateAlert"
   ],
+  "AWS::CloudWatch::AnomalyDetector": [
+   "cloudwatch:DeleteAnomalyDetector",
+   "cloudwatch:DescribeAnomalyDetectors",
+   "cloudwatch:PutAnomalyDetector"
+  ],
   "AWS::CloudWatch::CompositeAlarm": [
    "cloudwatch:DeleteAlarms",
    "cloudwatch:DescribeAlarms",
@@ -3671,6 +3985,16 @@
    "sso:PutApplicationAssignmentConfiguration",
    "sso:PutApplicationAuthenticationMethod",
    "sso:PutApplicationGrant"
+  ],
+  "AWS::CloudWatch::Experiment": [
+   "cloudwatch:CreateExperiment",
+   "cloudwatch:DeleteExperiment",
+   "cloudwatch:GetExperiment",
+   "cloudwatch:ListTagsForResource",
+   "cloudwatch:TagResource",
+   "cloudwatch:UntagResource",
+   "cloudwatch:UpdateExperiment",
+   "iam:PassRole"
   ],
   "AWS::CloudWatch::InsightRule": [
    "cloudwatch:DeleteInsightRules",
@@ -4018,6 +4342,13 @@
    "codestar-notifications:describeNotificationRule",
    "codestar-notifications:updateNotificationRule"
   ],
+  "AWS::Cognito::CIMDPolicy": [
+   "cognito-idp:CreateCIMDPolicy",
+   "cognito-idp:DeleteCIMDPolicy",
+   "cognito-idp:DescribeCIMDPolicy",
+   "cognito-idp:ListCIMDPolicies",
+   "cognito-idp:UpdateCIMDPolicy"
+  ],
   "AWS::Cognito::IdentityPool": [
    "cognito-identity:CreateIdentityPool",
    "cognito-identity:DeleteIdentityPool",
@@ -4103,7 +4434,14 @@
    "iam:CreateServiceLinkedRole",
    "iam:DeleteRolePolicy",
    "iam:PassRole",
-   "iam:PutRolePolicy"
+   "iam:PutRolePolicy",
+   "secretsmanager:CreateSecret",
+   "secretsmanager:DeleteSecret",
+   "secretsmanager:DescribeSecret",
+   "secretsmanager:PutSecretValue",
+   "secretsmanager:RemoveRegionsFromReplication",
+   "secretsmanager:ReplicateSecretToRegions",
+   "secretsmanager:RotateSecret"
   ],
   "AWS::Cognito::UserPoolClientSessionConfigurationAttachment": [
    "cognito-idp:GetUserPoolClientSessionConfiguration",
@@ -4327,7 +4665,10 @@
    "config:DescribeOrganizationConfigRuleStatuses",
    "config:DescribeOrganizationConfigRules",
    "config:GetOrganizationCustomRulePolicy",
+   "config:ListTagsForResource",
    "config:PutOrganizationConfigRule",
+   "config:TagResource",
+   "config:UntagResource",
    "iam:CreateServiceLinkedRole",
    "organizations:EnableAWSServiceAccess"
   ],
@@ -4836,6 +5177,42 @@
    "profile:GetSegmentDefinition",
    "wisdom:GetMessageTemplate"
   ],
+  "AWS::ConnectCampaignsV2::InstanceIntegration": [
+   "connect-campaigns:DeleteConnectInstanceIntegration",
+   "connect-campaigns:ListConnectInstanceIntegrations",
+   "connect-campaigns:PutConnectInstanceIntegration",
+   "iam:DeleteRolePolicy",
+   "iam:PutRolePolicy",
+   "lambda:AddPermission",
+   "lambda:GetPolicy",
+   "lambda:RemovePermission",
+   "profile:GetDomain",
+   "profile:GetProfileObjectType",
+   "profile:GetProfileObjectTypeTemplate",
+   "wisdom:GetKnowledgeBase",
+   "wisdom:TagResource",
+   "wisdom:UntagResource"
+  ],
+  "AWS::ConnectCampaignsV2::InstanceOnboarding": [
+   "connect-campaigns:DeleteConnectInstanceConfig",
+   "connect-campaigns:DeleteInstanceOnboardingJob",
+   "connect-campaigns:GetConnectInstanceConfig",
+   "connect-campaigns:GetInstanceOnboardingJobStatus",
+   "connect-campaigns:ListCampaigns",
+   "connect-campaigns:StartInstanceOnboardingJob",
+   "connect:DescribeInstance",
+   "events:DeleteRule",
+   "events:PutRule",
+   "events:PutTargets",
+   "events:RemoveTargets",
+   "iam:CreateServiceLinkedRole",
+   "iam:DeleteRolePolicy",
+   "iam:DeleteServiceLinkedRole",
+   "iam:PutRolePolicy",
+   "kms:CreateGrant",
+   "kms:DescribeKey",
+   "kms:RetireGrant"
+  ],
   "AWS::ControlTower::EnabledBaseline": [
    "controltower:DisableBaseline",
    "controltower:EnableBaseline",
@@ -4936,6 +5313,48 @@
    "sso:ListDirectoryAssociations",
    "sso:RegisterRegion",
    "sso:StartPeregrine"
+  ],
+  "AWS::CredentialBroker::CredentialProvider": [
+   "credentialbroker:CreateCredentialProvider",
+   "credentialbroker:DeleteCredentialProvider",
+   "credentialbroker:GetCredentialProvider",
+   "credentialbroker:ListTagsForResource",
+   "credentialbroker:TagResource",
+   "credentialbroker:UntagResource",
+   "credentialbroker:UpdateCredentialProvider",
+   "kms:CreateGrant",
+   "kms:Decrypt",
+   "kms:DescribeKey",
+   "kms:Encrypt",
+   "kms:GenerateDataKeyWithoutPlaintext",
+   "kms:ReEncryptFrom",
+   "kms:ReEncryptTo",
+   "secretsmanager:CreateSecret",
+   "secretsmanager:DeleteSecret",
+   "secretsmanager:DescribeSecret",
+   "secretsmanager:GetSecretValue",
+   "secretsmanager:PutSecretValue"
+  ],
+  "AWS::CredentialBroker::CredentialProviderPool": [
+   "credentialbroker:CreateCredentialProviderPool",
+   "credentialbroker:DeleteCredentialProviderPool",
+   "credentialbroker:GetCredentialProviderPool",
+   "credentialbroker:ListTagsForResource",
+   "credentialbroker:TagResource",
+   "credentialbroker:UntagResource",
+   "credentialbroker:UpdateCredentialProviderPool",
+   "kms:CreateGrant",
+   "kms:Decrypt",
+   "kms:DescribeKey",
+   "kms:Encrypt",
+   "kms:GenerateDataKeyWithoutPlaintext",
+   "kms:ReEncryptFrom",
+   "kms:ReEncryptTo",
+   "sso:CreateApplication",
+   "sso:DeleteApplication",
+   "sso:PutApplicationAssignmentConfiguration",
+   "sso:PutApplicationAuthenticationMethod",
+   "sso:PutApplicationGrant"
   ],
   "AWS::CustomerProfiles::CalculatedAttributeDefinition": [
    "profile:CreateCalculatedAttributeDefinition",
@@ -5295,6 +5714,7 @@
   "AWS::DSQL::Cluster": [
    "dsql:AddPeerCluster",
    "dsql:CreateCluster",
+   "dsql:CreateClusterFromSource",
    "dsql:DeleteCluster",
    "dsql:DeleteClusterPolicy",
    "dsql:GetCluster",
@@ -5308,11 +5728,22 @@
    "dsql:TagResource",
    "dsql:UntagResource",
    "dsql:UpdateCluster",
+   "dsql:UpdateClusterRecoveryConfiguration",
    "iam:CreateServiceLinkedRole",
    "kms:Decrypt",
    "kms:DescribeKey",
    "kms:Encrypt",
    "kms:GenerateDataKey"
+  ],
+  "AWS::DSQL::Stream": [
+   "dsql:CreateStream",
+   "dsql:DeleteStream",
+   "dsql:GetStream",
+   "dsql:ListTagsForResource",
+   "dsql:TagResource",
+   "dsql:UntagResource",
+   "iam:PassRole",
+   "kms:Decrypt"
   ],
   "AWS::DataBrew::Dataset": [
    "databrew:CreateDataset",
@@ -5842,7 +6273,6 @@
   ],
   "AWS::Deadline::MeteredProduct": [
    "deadline:DeleteMeteredProduct",
-   "deadline:GetMeteredProduct",
    "deadline:ListMeteredProducts",
    "deadline:PutMeteredProduct"
   ],
@@ -6187,6 +6617,29 @@
    "ec2:RevokeSecurityGroupEgress",
    "ec2:RevokeSecurityGroupIngress"
   ],
+  "AWS::DocDB::DBCluster": [
+   "kms:CreateGrant",
+   "kms:Decrypt",
+   "kms:DescribeKey",
+   "kms:GenerateDataKey",
+   "rds:AddTagsToResource",
+   "rds:CreateDBCluster",
+   "rds:CreateDBClusterSnapshot",
+   "rds:DeleteDBCluster",
+   "rds:DeleteDBClusterSnapshot",
+   "rds:DeleteDBInstance",
+   "rds:DescribeDBClusterSnapshots",
+   "rds:DescribeDBClusters",
+   "rds:ListTagsForResource",
+   "rds:ModifyDBCluster",
+   "rds:RemoveFromGlobalCluster",
+   "rds:RemoveTagsFromResource",
+   "rds:RestoreDBClusterFromSnapshot",
+   "rds:RestoreDBClusterToPointInTime",
+   "secretsmanager:CreateSecret",
+   "secretsmanager:RotateSecret",
+   "secretsmanager:TagResource"
+  ],
   "AWS::DocDB::DBClusterParameterGroup": [
    "rds:AddTagsToResource",
    "rds:CreateDBClusterParameterGroup",
@@ -6195,6 +6648,15 @@
    "rds:DescribeDBClusterParameters",
    "rds:ListTagsForResource",
    "rds:ModifyDBClusterParameterGroup",
+   "rds:RemoveTagsFromResource"
+  ],
+  "AWS::DocDB::DBInstance": [
+   "rds:AddTagsToResource",
+   "rds:CreateDBInstance",
+   "rds:DeleteDBInstance",
+   "rds:DescribeDBInstances",
+   "rds:ListTagsForResource",
+   "rds:ModifyDBInstance",
    "rds:RemoveTagsFromResource"
   ],
   "AWS::DocDB::DBSubnetGroup": [
@@ -6641,6 +7103,7 @@
    "ec2:DescribeIamInstanceProfileAssociations",
    "ec2:DescribeInstanceAttribute",
    "ec2:DescribeInstanceCreditSpecifications",
+   "ec2:DescribeInstanceStatus",
    "ec2:DescribeInstances",
    "ec2:DescribeKeyPairs",
    "ec2:DescribeLaunchTemplateVersions",
@@ -6968,6 +7431,8 @@
    "ec2:DeleteTags",
    "ec2:DescribeInstances",
    "ec2:DescribeSecurityGroups",
+   "ec2:ModifySecurityGroupAttribute",
+   "ec2:ResetSecurityGroupAttribute",
    "ec2:RevokeSecurityGroupEgress",
    "ec2:RevokeSecurityGroupIngress",
    "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
@@ -7506,6 +7971,22 @@
    "ec2:DescribeVolumes",
    "ec2:DetachVolume"
   ],
+  "AWS::ECR::PublicPremiumRepository": [
+   "aws-marketplace:DescribeEntity",
+   "ecr-public:CreatePremiumRepository",
+   "ecr-public:DeletePremiumRepository",
+   "ecr-public:DeletePremiumRepositoryPolicy",
+   "ecr-public:DescribePremiumRepositories",
+   "ecr-public:GetPremiumRepositoryCatalogData",
+   "ecr-public:GetPremiumRepositoryPolicy",
+   "ecr-public:ListTagsForResource",
+   "ecr-public:PutPremiumRepositoryCatalogData",
+   "ecr-public:PutPremiumRepositoryProducts",
+   "ecr-public:SetPremiumRepositoryPolicy",
+   "ecr-public:SetRepositoryState",
+   "ecr-public:TagResource",
+   "ecr-public:UntagResource"
+  ],
   "AWS::ECR::PublicRepository": [
    "ecr-public:CreateRepository",
    "ecr-public:DeleteRepository",
@@ -7673,6 +8154,7 @@
    "ecs:ListGatewayClusterAssociations"
   ],
   "AWS::ECS::PrimaryTaskSet": [
+   "ecs:DescribeServices",
    "ecs:DescribeTaskSets",
    "ecs:UpdateServicePrimaryTaskSet"
   ],
@@ -8370,6 +8852,37 @@
    "elasticloadbalancing:SetLoadBalancerPoliciesForBackendServer",
    "elasticloadbalancing:SetLoadBalancerPoliciesOfListener"
   ],
+  "AWS::ElasticLoadBalancingProxy::CertificateAssociation": [
+   "acm:CreateCertificateRelation",
+   "elasticloadbalancing:AssociateCertificate",
+   "elasticloadbalancing:DisassociateCertificate",
+   "elasticloadbalancing:ListCertificateAssociations"
+  ],
+  "AWS::ElasticLoadBalancingProxy::Proxy": [
+   "ec2:DescribeSecurityGroups",
+   "ec2:DescribeSubnets",
+   "ec2:GetSecurityGroupsForVpc",
+   "ec2:ValidateSecurityGroupQuotasForInterface",
+   "elasticloadbalancing:CancelProxyVersionUpdate",
+   "elasticloadbalancing:CreateProxy",
+   "elasticloadbalancing:CreateProxyWafAssociation",
+   "elasticloadbalancing:DeleteProxy",
+   "elasticloadbalancing:GetProxy",
+   "elasticloadbalancing:GetProxyAttributes",
+   "elasticloadbalancing:ListTagsForResource",
+   "elasticloadbalancing:TagResource",
+   "elasticloadbalancing:UntagResource",
+   "elasticloadbalancing:UpdateProxyAttributes",
+   "elasticloadbalancing:UpdateProxyConfiguration",
+   "elasticloadbalancing:UpdateProxyNetworkConfiguration",
+   "elasticloadbalancing:UpdateProxyVersion",
+   "iam:CreateServiceLinkedRole",
+   "iam:PassRole",
+   "kms:Decrypt",
+   "kms:DescribeKey",
+   "kms:GenerateDataKey",
+   "wafv2:AssociateWebACL"
+  ],
   "AWS::ElasticLoadBalancingV2::Listener": [
    "cognito-idp:DescribeUserPoolClient",
    "elasticloadbalancing:AddTags",
@@ -8395,6 +8908,8 @@
   ],
   "AWS::ElasticLoadBalancingV2::LoadBalancer": [
    "ec2:DescribeIpamPools",
+   "ec2:GetSecurityGroupsForVpc",
+   "ec2:ValidateSecurityGroupQuotasForInterface",
    "elasticloadbalancing:AddTags",
    "elasticloadbalancing:CreateLoadBalancer",
    "elasticloadbalancing:DeleteLoadBalancer",
@@ -8423,7 +8938,8 @@
    "elasticloadbalancing:ModifyTargetGroup",
    "elasticloadbalancing:ModifyTargetGroupAttributes",
    "elasticloadbalancing:RegisterTargets",
-   "elasticloadbalancing:RemoveTags"
+   "elasticloadbalancing:RemoveTags",
+   "secretsmanager:CreateSecret"
   ],
   "AWS::ElasticLoadBalancingV2::TrustStore": [
    "elasticloadbalancing:AddTags",
@@ -8442,6 +8958,17 @@
    "elasticloadbalancing:RemoveTrustStoreRevocations",
    "s3:GetObject",
    "s3:GetObjectVersion"
+  ],
+  "AWS::Elasticsearch::Domain": [
+   "acm:DescribeCertificate",
+   "es:AddTags",
+   "es:CreateElasticsearchDomain",
+   "es:DeleteElasticsearchDomain",
+   "es:DescribeElasticsearchDomain",
+   "es:ListTags",
+   "es:RemoveTags",
+   "es:UpdateElasticsearchDomainConfig",
+   "es:UpgradeElasticsearchDomain"
   ],
   "AWS::ElementalInference::Dictionary": [
    "elemental-inference:CreateDictionary",
@@ -8664,12 +9191,17 @@
    "events:TagResource",
    "events:UntagResource",
    "events:UpdateEventSource",
+   "iam:PassRole",
    "kms:Decrypt",
    "kms:DescribeKey",
    "kms:Encrypt",
+   "kms:GenerateDataKey",
    "kms:GenerateDataKeyWithoutPlaintext",
    "kms:ReEncryptFrom",
-   "kms:ReEncryptTo"
+   "kms:ReEncryptTo",
+   "secretsmanager:CreateSecret",
+   "secretsmanager:DeleteSecret",
+   "secretsmanager:PutSecretValue"
   ],
   "AWS::EventsV2::ResourcePolicy": [
    "events:DeleteResourcePolicy",
@@ -8833,6 +9365,18 @@
    "fsx:TagResource",
    "fsx:UntagResource"
   ],
+  "AWS::FSx::ClusterPeer": [
+   "fsx:CreateClusterPeer",
+   "fsx:DeleteClusterPeer",
+   "fsx:DescribeClusterPeers",
+   "fsx:ListTagsForResource",
+   "fsx:TagResource",
+   "fsx:UntagResource",
+   "fsx:UpdateClusterPeer",
+   "kms:Decrypt",
+   "secretsmanager:DescribeSecret",
+   "secretsmanager:GetSecretValue"
+  ],
   "AWS::FSx::DataRepositoryAssociation": [
    "fsx:CreateDataRepositoryAssociation",
    "fsx:DeleteDataRepositoryAssociation",
@@ -8891,6 +9435,24 @@
    "s3:GetAccessPoint",
    "s3:PutAccessPointPolicy"
   ],
+  "AWS::FSx::SnapmirrorPolicy": [
+   "fsx:CreateSnapmirrorPolicy",
+   "fsx:DeleteSnapmirrorPolicy",
+   "fsx:DescribeSnapmirrorPolicies",
+   "fsx:ListTagsForResource",
+   "fsx:TagResource",
+   "fsx:UntagResource",
+   "fsx:UpdateSnapmirrorPolicy"
+  ],
+  "AWS::FSx::SnapmirrorRelationship": [
+   "fsx:CreateSnapmirrorRelationship",
+   "fsx:DeleteSnapmirrorRelationship",
+   "fsx:DescribeSnapmirrorRelationships",
+   "fsx:ListTagsForResource",
+   "fsx:TagResource",
+   "fsx:UntagResource",
+   "fsx:UpdateSnapmirrorRelationship"
+  ],
   "AWS::FSx::Snapshot": [
    "fsx:CreateSnapshot",
    "fsx:DeleteSnapshot",
@@ -8899,6 +9461,15 @@
    "fsx:TagResource",
    "fsx:UntagResource",
    "fsx:UpdateSnapshot"
+  ],
+  "AWS::FSx::SnapshotPolicy": [
+   "fsx:CreateSnapshotPolicy",
+   "fsx:DeleteSnapshotPolicy",
+   "fsx:DescribeSnapshotPolicies",
+   "fsx:ListTagsForResource",
+   "fsx:TagResource",
+   "fsx:UntagResource",
+   "fsx:UpdateSnapshotPolicy"
   ],
   "AWS::FSx::StorageVirtualMachine": [
    "fsx:CreateStorageVirtualMachine",
@@ -8911,6 +9482,15 @@
    "kms:Decrypt",
    "secretsmanager:DescribeSecret",
    "secretsmanager:GetSecretValue"
+  ],
+  "AWS::FSx::StorageVirtualMachinePeer": [
+   "fsx:CreateStorageVirtualMachinePeer",
+   "fsx:DeleteStorageVirtualMachinePeer",
+   "fsx:DescribeStorageVirtualMachinePeers",
+   "fsx:ListTagsForResource",
+   "fsx:TagResource",
+   "fsx:UntagResource",
+   "fsx:UpdateStorageVirtualMachinePeer"
   ],
   "AWS::FSx::Volume": [
    "fsx:CreateVolume",
@@ -9878,7 +10458,9 @@
    "iam:RemoveClientIDFromOpenIDConnectProvider",
    "iam:TagOpenIDConnectProvider",
    "iam:UntagOpenIDConnectProvider",
-   "iam:UpdateOpenIDConnectProviderThumbprint"
+   "iam:UpdateOpenIDConnectProvider",
+   "iam:UpdateOpenIDConnectProviderThumbprint",
+   "sso:ListInstances"
   ],
   "AWS::IAM::Policy": [
    "iam:DeleteGroupPolicy",
@@ -9923,7 +10505,8 @@
    "iam:ListSAMLProviderTags",
    "iam:TagSAMLProvider",
    "iam:UntagSAMLProvider",
-   "iam:UpdateSAMLProvider"
+   "iam:UpdateSAMLProvider",
+   "sso:ListInstances"
   ],
   "AWS::IAM::ServerCertificate": [
    "iam:DeleteServerCertificate",
@@ -9980,6 +10563,38 @@
    "iam:ListVirtualMFADevices",
    "iam:TagMFADevice",
    "iam:UntagMFADevice"
+  ],
+  "AWS::IAM::WorkloadIdentityProvider": [
+   "acm-pca:CreateCertificateAuthorityAssociation",
+   "acm-pca:DeleteCertificateAuthorityAssociation",
+   "acm-pca:DescribeCertificateAuthority",
+   "acm-pca:GetCertificateAuthorityCertificate",
+   "iam:CreateWorkloadIdentityProvider",
+   "iam:CreateWorkloadIdentityProviderOutboundSigner",
+   "iam:DeleteWorkloadIdentityProvider",
+   "iam:DeleteWorkloadIdentityProviderOutboundSigner",
+   "iam:DeleteWorkloadIdentityProviderResourcePolicy",
+   "iam:DisableWorkloadIdentityProviderOutboundSigner",
+   "iam:EnableWorkloadIdentityProviderOutboundSigner",
+   "iam:GetWorkloadIdentityProvider",
+   "iam:GetWorkloadIdentityProviderResourcePolicy",
+   "iam:ListWorkloadIdentityProviderOutboundSigners",
+   "iam:PutWorkloadIdentityProviderResourcePolicy",
+   "iam:TagWorkloadIdentityProvider",
+   "iam:UntagWorkloadIdentityProvider",
+   "iam:UpdateWorkloadIdentityProviderOutboundSigner"
+  ],
+  "AWS::IAM::WorkloadIdentityTemplate": [
+   "iam:AssociateWorkloadIdentityTemplate",
+   "iam:CreateWorkloadIdentityTemplate",
+   "iam:DeleteWorkloadIdentityTemplate",
+   "iam:DeleteWorkloadIdentityTemplateAttestationPolicy",
+   "iam:DisassociateWorkloadIdentityTemplate",
+   "iam:GetWorkloadIdentityTemplate",
+   "iam:GetWorkloadIdentityTemplateAttestationPolicy",
+   "iam:PutWorkloadIdentityTemplateAttestationPolicy",
+   "iam:TagWorkloadIdentityTemplate",
+   "iam:UntagWorkloadIdentityTemplate"
   ],
   "AWS::IVS::AdConfiguration": [
    "ivs:CreateAdConfiguration",
@@ -11336,6 +11951,16 @@
    "kinesis:UntagResource",
    "kinesis:UpdateChannel"
   ],
+  "AWS::Kinesis::Queue": [
+   "kinesis:AssociateStreamsWithQueue",
+   "kinesis:CreateQueue",
+   "kinesis:DeleteQueue",
+   "kinesis:DescribeQueue",
+   "kinesis:ListTagsForResource",
+   "kinesis:TagResource",
+   "kinesis:UntagResource",
+   "kinesis:UpdateQueue"
+  ],
   "AWS::Kinesis::ResourcePolicy": [
    "kinesis:DeleteResourcePolicy",
    "kinesis:GetResourcePolicy",
@@ -11445,6 +12070,18 @@
    "lakeformation:CreateDataCellsFilter",
    "lakeformation:DeleteDataCellsFilter",
    "lakeformation:ListDataCellsFilter"
+  ],
+  "AWS::LakeFormation::DataLakeSettings": [
+   "lakeformation:GetDataLakeSettings",
+   "lakeformation:PutDataLakeSettings"
+  ],
+  "AWS::LakeFormation::Permissions": [
+   "glue:GetDatabase",
+   "glue:GetTable",
+   "lakeformation:GetDataLakeSettings",
+   "lakeformation:GrantPermissions",
+   "lakeformation:ListPermissions",
+   "lakeformation:RevokePermissions"
   ],
   "AWS::LakeFormation::PrincipalPermissions": [
    "glue:GetDatabase",
@@ -11573,6 +12210,16 @@
    "s3:GetObjectVersion",
    "s3files:ListMountTargets"
   ],
+  "AWS::Lambda::Layer": [
+   "cloudformation:DescribeStacks",
+   "lambda:CreateLayer",
+   "lambda:DeleteLayer",
+   "lambda:GetLayer",
+   "lambda:ListTags",
+   "lambda:TagResource",
+   "lambda:UntagResource",
+   "lambda:UpdateLayer"
+  ],
   "AWS::Lambda::LayerVersion": [
    "lambda:DeleteLayerVersion",
    "lambda:GetLayerVersion",
@@ -11694,6 +12341,7 @@
    "kms:Decrypt",
    "kms:DescribeKey",
    "kms:GenerateDataKey",
+   "lambda:AssociateRuntimeAlias",
    "lambda:CreateWebFunctionRevision",
    "lambda:DeleteWebFunctionRevision",
    "lambda:GetWebFunctionRevision",
@@ -11896,7 +12544,9 @@
    "license-manager:GetServiceSettings",
    "license-manager:TagResource",
    "license-manager:UntagResource",
-   "license-manager:UpdateLicenseManagerReportGenerator"
+   "license-manager:UpdateLicenseManagerReportGenerator",
+   "license-manager:UpdateServiceSettings",
+   "s3:CreateBucket"
   ],
   "AWS::LicenseManagerLinuxSubscriptions::SubscriptionProvider": [
    "license-manager-linux-subscriptions:DeregisterSubscriptionProvider",
@@ -12182,6 +12832,7 @@
    "logs:DeleteDataProtectionPolicy",
    "logs:DeleteIndexPolicy",
    "logs:DeleteMetricExtractionPolicy",
+   "logs:DeleteRetentionPolicy",
    "logs:DeleteSubscriptionFilter",
    "logs:DeleteTransformer",
    "logs:DescribeAccountPolicies",
@@ -12191,6 +12842,7 @@
    "logs:PutDataProtectionPolicy",
    "logs:PutIndexPolicy",
    "logs:PutMetricExtractionPolicy",
+   "logs:PutRetentionPolicy",
    "logs:PutSubscriptionFilter",
    "logs:PutTransformer",
    "s3:REST.PUT.OBJECT"
@@ -13619,10 +14271,13 @@
   ],
   "AWS::NetworkFirewall::Firewall": [
    "ec2:AttachApplianceToNatGateway",
+   "ec2:CreateNatGateway",
    "ec2:CreateNetworkInterfacePermission",
    "ec2:CreateVpcEndpoint",
+   "ec2:DeleteNatGateway",
    "ec2:DeleteNetworkInterfacePermission",
    "ec2:DeleteVpcEndpoints",
+   "ec2:DescribeAddresses",
    "ec2:DescribeNatGateways",
    "ec2:DescribeRouteTables",
    "ec2:DescribeSubnets",
@@ -13653,7 +14308,9 @@
    "network-firewall:UpdateFirewallDescription",
    "network-firewall:UpdateFirewallPolicyChangeProtection",
    "network-firewall:UpdateProxySettings",
-   "network-firewall:UpdateSubnetChangeProtection"
+   "network-firewall:UpdateSubnetChangeProtection",
+   "route53:AssociateVPCWithHostedZone",
+   "route53:DisassociateVPCFromHostedZone"
   ],
   "AWS::NetworkFirewall::FirewallPolicy": [
    "network-firewall:CreateFirewallPolicy",
@@ -13724,7 +14381,8 @@
    "network-firewall:ListFirewalls",
    "network-firewall:ListTagsForResource",
    "network-firewall:TagResource",
-   "network-firewall:UntagResource"
+   "network-firewall:UntagResource",
+   "route53:AssociateVPCWithHostedZone"
   ],
   "AWS::NetworkFlowMonitor::Monitor": [
    "networkflowmonitor:CreateMonitor",
@@ -13777,6 +14435,15 @@
    "networkmanager:ListTagsForResource",
    "networkmanager:TagResource",
    "networkmanager:UntagResource"
+  ],
+  "AWS::NetworkManager::Connection": [
+   "networkmanager:CreateConnection",
+   "networkmanager:DeleteConnection",
+   "networkmanager:GetConnections",
+   "networkmanager:ListTagsForResource",
+   "networkmanager:TagResource",
+   "networkmanager:UntagResource",
+   "networkmanager:UpdateConnection"
   ],
   "AWS::NetworkManager::ContextStore": [
    "networkmanager:CreateContextStore",
@@ -13889,6 +14556,24 @@
    "networkmanager:UntagResource",
    "networkmanager:UpdateAttachmentNatConfiguration"
   ],
+  "AWS::NetworkManager::SseConnect": [
+   "iam:CreateServiceLinkedRole",
+   "networkmanager:CreateSseConnect",
+   "networkmanager:DeleteSseConnect",
+   "networkmanager:GetSseConnect",
+   "networkmanager:ListTagsForResource",
+   "networkmanager:TagResource",
+   "networkmanager:UntagResource",
+   "networkmanager:UpdateSseConnect"
+  ],
+  "AWS::NetworkManager::SseConnectTransitGatewayAttachment": [
+   "networkmanager:CreateSseConnectTransitGatewayAttachment",
+   "networkmanager:DeleteSseConnectTransitGatewayAttachment",
+   "networkmanager:GetSseConnectTransitGatewayAttachment",
+   "networkmanager:ListTagsForResource",
+   "networkmanager:TagResource",
+   "networkmanager:UntagResource"
+  ],
   "AWS::NetworkManager::TransitGatewayPeering": [
    "ec2:AcceptTransitGatewayPeeringAttachment",
    "ec2:CreateTransitGatewayPeeringAttachment",
@@ -13976,13 +14661,32 @@
    "network-security-manager:UpdatePolicy"
   ],
   "AWS::NetworkSecurityManager::Rule": [
+   "firehose:DescribeDeliveryStream",
+   "firehose:TagDeliveryStream",
+   "iam:CreateServiceLinkedRole",
+   "iam:GetRole",
+   "logs:CreateLogDelivery",
+   "logs:DeleteLogDelivery",
+   "logs:DescribeLogGroups",
+   "logs:DescribeResourcePolicies",
+   "logs:GetLogDelivery",
+   "logs:ListLogDeliveries",
+   "logs:PutResourcePolicy",
+   "logs:UpdateLogDelivery",
+   "network-firewall:CreateFirewallPolicyV2",
+   "network-firewall:TagResource",
+   "network-firewall:UpdateLoggingConfiguration",
    "network-security-manager:CreateRule",
    "network-security-manager:DeleteRule",
    "network-security-manager:GetRule",
    "network-security-manager:ListTagsForResource",
    "network-security-manager:TagResource",
    "network-security-manager:UntagResource",
-   "network-security-manager:UpdateRule"
+   "network-security-manager:UpdateRule",
+   "s3:GetBucketAcl",
+   "s3:GetBucketPolicy",
+   "s3:ListBucket",
+   "s3:PutBucketPolicy"
   ],
   "AWS::NetworkSecurityManager::Scope": [
    "network-security-manager:CreateScope",
@@ -14068,6 +14772,30 @@
    "s3:GetBucketLocation",
    "s3:ListBucket",
    "s3:PutObject"
+  ],
+  "AWS::ODB::AutonomousDatabase": [
+   "iam:CreateServiceLinkedRole",
+   "iam:PassRole",
+   "kms:DescribeKey",
+   "odb:CreateAutonomousDatabase",
+   "odb:DeleteAutonomousDatabase",
+   "odb:GetAutonomousDatabase",
+   "odb:GetAutonomousDatabaseBackup",
+   "odb:ListTagsForResource",
+   "odb:TagResource",
+   "odb:UntagResource",
+   "odb:UpdateAutonomousDatabase",
+   "secretsmanager:DescribeSecret"
+  ],
+  "AWS::ODB::AutonomousDatabaseBackup": [
+   "iam:CreateServiceLinkedRole",
+   "odb:CreateAutonomousDatabaseBackup",
+   "odb:DeleteAutonomousDatabaseBackup",
+   "odb:GetAutonomousDatabaseBackup",
+   "odb:ListTagsForResource",
+   "odb:TagResource",
+   "odb:UntagResource",
+   "odb:UpdateAutonomousDatabaseBackup"
   ],
   "AWS::ODB::CloudAutonomousVmCluster": [
    "ec2:DescribeAvailabilityZones",
@@ -14222,6 +14950,18 @@
    "oam:PutSinkPolicy",
    "oam:TagResource",
    "oam:UntagResource"
+  ],
+  "AWS::ObservabilityAdmin::Connector": [
+   "iam:PassRole",
+   "observabilityadmin:CreateConnector",
+   "observabilityadmin:DeleteConnector",
+   "observabilityadmin:GetConnector",
+   "observabilityadmin:GetConnectorTelemetryManifest",
+   "observabilityadmin:ListConnectors",
+   "observabilityadmin:ListTagsForResource",
+   "observabilityadmin:PutConnectorTelemetryManifest",
+   "observabilityadmin:TagResource",
+   "observabilityadmin:UntagResource"
   ],
   "AWS::ObservabilityAdmin::DatasetIntegration": [
    "iam:PassRole",
@@ -14448,6 +15188,16 @@
    "es:UpdateDataSource",
    "iam:PassRole"
   ],
+  "AWS::OpenSearchMemory::Space": [
+   "kms:CreateGrant",
+   "osm:CreateSpace",
+   "osm:DeleteSpace",
+   "osm:GetSpace",
+   "osm:ListTagsForResource",
+   "osm:TagResource",
+   "osm:UntagResource",
+   "osm:UpdateSpace"
+  ],
   "AWS::OpenSearchServerless::AccessPolicy": [
    "aoss:CreateAccessPolicy",
    "aoss:DeleteAccessPolicy",
@@ -14557,6 +15307,11 @@
    "es:RemoveTags",
    "es:UpdateDomain",
    "es:UpgradeDomain"
+  ],
+  "AWS::OpenSearchService::ReplicationPeer": [
+   "es:AddReplicationPeer",
+   "es:DescribeDomainReplication",
+   "es:RemoveReplicationPeer"
   ],
   "AWS::Organizations::Account": [
    "organizations:CloseAccount",
@@ -14712,6 +15467,8 @@
    "pcs:TagResource",
    "pcs:UntagResource",
    "pcs:UpdateCluster",
+   "s3:GetObject",
+   "s3:GetObjectVersion",
    "secretsmanager:CreateSecret",
    "secretsmanager:TagResource"
   ],
@@ -15198,6 +15955,7 @@
    "quicksight:CreateFolderMembership",
    "quicksight:DeleteAnalysis",
    "quicksight:DeleteFolderMembership",
+   "quicksight:DescribeAccountSubscription",
    "quicksight:DescribeAnalysis",
    "quicksight:DescribeAnalysisPermissions",
    "quicksight:DescribeTemplate",
@@ -15320,6 +16078,9 @@
    "quicksight:DeleteFlow",
    "quicksight:DescribeFlow",
    "quicksight:GetFlowPermissions",
+   "quicksight:ListTagsForResource",
+   "quicksight:TagResource",
+   "quicksight:UntagResource",
    "quicksight:UpdateFlow",
    "quicksight:UpdateFlowPermissions"
   ],
@@ -15557,8 +16318,11 @@
    "rds:DescribeEvents",
    "rds:DescribeGlobalClusters",
    "rds:DisableHttpEndpoint",
+   "rds:DisableInternetAccessGateway",
+   "rds:DisableVpcNetworking",
    "rds:EnableHttpEndpoint",
    "rds:EnableInternetAccessGateway",
+   "rds:EnableVpcNetworking",
    "rds:ModifyDBCluster",
    "rds:ModifyDBInstance",
    "rds:RemoveFromGlobalCluster",
@@ -15758,7 +16522,10 @@
    "rds:DescribeIntegrations",
    "rds:ModifyIntegration",
    "rds:RemoveTagsFromResource",
-   "redshift:CreateInboundIntegration"
+   "redshift:CreateInboundIntegration",
+   "s3tables:CreateNamespace",
+   "s3tables:DeleteNamespace",
+   "s3tables:GetTableBucket"
   ],
   "AWS::RDS::OptionGroup": [
    "iam:CreateServiceLinkedRole",
@@ -16134,6 +16901,31 @@
    "redshift:DescribeUsageLimits",
    "redshift:ModifyUsageLimit"
   ],
+  "AWS::RedshiftServerless::ExpressConfiguration": [
+   "iam:CreateServiceLinkedRole",
+   "kms:DescribeKey",
+   "redshift-serverless:GetExpressConfiguration",
+   "redshift-serverless:UpdateExpressConfiguration",
+   "s3tables:CreateNamespace",
+   "s3tables:CreateTable",
+   "s3tables:CreateTableBucket",
+   "s3tables:DeleteNamespace",
+   "s3tables:DeleteTable",
+   "s3tables:GetNamespace",
+   "s3tables:GetTable",
+   "s3tables:GetTableBucket",
+   "s3tables:GetTableBucketEncryption",
+   "s3tables:GetTableBucketPolicy",
+   "s3tables:GetTableData",
+   "s3tables:GetTableMetadataLocation",
+   "s3tables:ListNamespaces",
+   "s3tables:ListTableBuckets",
+   "s3tables:ListTables",
+   "s3tables:PutTableBucketEncryption",
+   "s3tables:PutTableBucketPolicy",
+   "s3tables:PutTableData",
+   "s3tables:UpdateTableMetadataLocation"
+  ],
   "AWS::RedshiftServerless::Namespace": [
    "iam:CreateServiceLinkedRole",
    "iam:PassRole",
@@ -16164,6 +16956,9 @@
    "redshift:DeleteResourcePolicy",
    "redshift:GetResourcePolicy",
    "redshift:PutResourcePolicy",
+   "s3tables:CreateTableBucket",
+   "s3tables:PutTableBucketEncryption",
+   "s3tables:PutTableBucketPolicy",
    "secretsmanager:CreateSecret",
    "secretsmanager:DeleteSecret",
    "secretsmanager:DescribeSecret",
@@ -16421,6 +17216,10 @@
    "resiliencehub:UntagResource",
    "resiliencehub:UpdatePolicy"
   ],
+  "AWS::ResilienceHubV2::ScoringConfiguration": [
+   "resiliencehub:GetScoringConfiguration",
+   "resiliencehub:PutScoringConfiguration"
+  ],
   "AWS::ResilienceHubV2::Service": [
    "iam:PassRole",
    "kms:CreateGrant",
@@ -16464,6 +17263,16 @@
    "resiliencehub:TagResource",
    "resiliencehub:UntagResource",
    "resiliencehub:UpdateSystem"
+  ],
+  "AWS::ResilienceHubV2::TestTemplate": [
+   "resiliencehub:CreateTestTemplate",
+   "resiliencehub:CreateTestTemplateVersion",
+   "resiliencehub:DeleteTestTemplate",
+   "resiliencehub:GetTestTemplate",
+   "resiliencehub:ListTagsForResource",
+   "resiliencehub:TagResource",
+   "resiliencehub:UntagResource",
+   "resiliencehub:UpdateTestTemplate"
   ],
   "AWS::ResilienceHubV2::UserJourney": [
    "resiliencehub:CreateUserJourney",
@@ -16680,7 +17489,8 @@
    "route53:ListQueryLoggingConfigs",
    "route53:ListTagsForResource",
    "route53:UpdateHostedZoneComment",
-   "route53:UpdateHostedZoneFeatures"
+   "route53:UpdateHostedZoneFeatures",
+   "route53:UpdateHostedZoneTier"
   ],
   "AWS::Route53::KeySigningKey": [
    "kms:CreateGrant",
@@ -16740,6 +17550,16 @@
    "route53globalresolver:TagResource",
    "route53globalresolver:UntagResource",
    "route53globalresolver:UpdateAccessToken"
+  ],
+  "AWS::Route53GlobalResolver::CoreNetworkEndpoint": [
+   "networkmanager:GetCoreNetwork",
+   "route53globalresolver:CreateCoreNetworkEndpoint",
+   "route53globalresolver:DeleteCoreNetworkEndpoint",
+   "route53globalresolver:GetCoreNetworkEndpoint",
+   "route53globalresolver:ListTagsForResource",
+   "route53globalresolver:TagResource",
+   "route53globalresolver:UntagResource",
+   "route53globalresolver:UpdateCoreNetworkEndpoint"
   ],
   "AWS::Route53GlobalResolver::DnsView": [
    "route53globalresolver:CreateDNSView",
@@ -16916,6 +17736,7 @@
    "route53resolver:CreateFirewallRuleGroup",
    "route53resolver:DeleteFirewallRule",
    "route53resolver:DeleteFirewallRuleGroup",
+   "route53resolver:GetFirewallDomainList",
    "route53resolver:GetFirewallRuleGroup",
    "route53resolver:ListFirewallRules",
    "route53resolver:ListTagsForResource",
@@ -17318,6 +18139,21 @@
    "s3tables:DeleteNamespace",
    "s3tables:GetNamespace"
   ],
+  "AWS::S3Tables::StorageLens": [
+   "iam:CreateServiceLinkedRole",
+   "kms:DescribeKey",
+   "organizations:DescribeOrganization",
+   "organizations:ListAWSServiceAccessForOrganization",
+   "organizations:ListDelegatedAdministrators",
+   "s3tables:CreateTableBucket",
+   "s3tables:DeleteStorageLensConfiguration",
+   "s3tables:GetStorageLensConfiguration",
+   "s3tables:ListTagsForResource",
+   "s3tables:PutStorageLensConfiguration",
+   "s3tables:PutTableBucketPolicy",
+   "s3tables:TagResource",
+   "s3tables:UntagResource"
+  ],
   "AWS::S3Tables::Table": [
    "s3tables:CreateTable",
    "s3tables:DeleteTable",
@@ -17381,14 +18217,21 @@
    "s3vectors:GetIndex",
    "s3vectors:ListTagsForResource",
    "s3vectors:TagResource",
-   "s3vectors:UntagResource"
+   "s3vectors:UntagResource",
+   "s3vectors:UpdateMetadataConfiguration"
   ],
   "AWS::S3Vectors::VectorBucket": [
    "kms:GenerateDataKey",
+   "s3:GetBucketLocation",
+   "s3:GetBucketObjectLockConfiguration",
+   "s3:GetEncryptionConfiguration",
+   "s3:ListBucket",
    "s3vectors:CreateVectorBucket",
    "s3vectors:DeleteVectorBucket",
    "s3vectors:GetVectorBucket",
+   "s3vectors:GetVectorBucketLogging",
    "s3vectors:ListTagsForResource",
+   "s3vectors:PutVectorBucketLogging",
    "s3vectors:TagResource",
    "s3vectors:UntagResource"
   ],
@@ -17464,7 +18307,8 @@
    "ses:PutConfigurationSetTrackingOptions",
    "ses:PutConfigurationSetVdmOptions",
    "ses:TagResource",
-   "ses:UntagResource"
+   "ses:UntagResource",
+   "ses:UpdateConfigurationSet"
   ],
   "AWS::SES::ConfigurationSetEventDestination": [
    "iam:PassRole",
@@ -18363,6 +19207,11 @@
    "sagemaker:DescribeEndpointConfig",
    "sagemaker:ListTags"
   ],
+  "AWS::SageMaker::EndpointPolicy": [
+   "sagemaker:DeleteEndpointPolicy",
+   "sagemaker:GetEndpointPolicy",
+   "sagemaker:PutEndpointPolicy"
+  ],
   "AWS::SageMaker::Experiment": [
    "sagemaker:AddTags",
    "sagemaker:CreateExperiment",
@@ -18452,6 +19301,15 @@
    "sagemaker:StartInferenceExperiment",
    "sagemaker:StopInferenceExperiment",
    "sagemaker:UpdateInferenceExperiment"
+  ],
+  "AWS::SageMaker::InferenceRouter": [
+   "sagemaker:AddTags",
+   "sagemaker:CreateInferenceRouter",
+   "sagemaker:DeleteInferenceRouter",
+   "sagemaker:DeleteTags",
+   "sagemaker:DescribeInferenceRouter",
+   "sagemaker:ListTags",
+   "sagemaker:UpdateInferenceRouter"
   ],
   "AWS::SageMaker::MlflowApp": [
    "iam:PassRole",
@@ -18993,7 +19851,8 @@
    "securityhub:EnableSecurityHubV2",
    "securityhub:ListTagsForResource",
    "securityhub:TagResource",
-   "securityhub:UntagResource"
+   "securityhub:UntagResource",
+   "securityhub:UpdateSecurityHubV2"
   ],
   "AWS::SecurityHub::Insight": [
    "securityhub:CreateInsight",
@@ -19157,7 +20016,6 @@
    "serverlessrepo:CreateApplication",
    "serverlessrepo:DeleteApplication",
    "serverlessrepo:GetApplication",
-   "serverlessrepo:ListApplications",
    "serverlessrepo:UpdateApplication"
   ],
   "AWS::ServiceCatalog::AcceptedPortfolioShare": [
@@ -20386,6 +21244,7 @@
    "wisdom:DeleteAIPrompt",
    "wisdom:GetAIPrompt",
    "wisdom:TagResource",
+   "wisdom:UntagResource",
    "wisdom:UpdateAIPrompt"
   ],
   "AWS::Wisdom::AIPromptVersion": [
@@ -20441,7 +21300,10 @@
    "wisdom:CreateKnowledgeBase",
    "wisdom:DeleteKnowledgeBase",
    "wisdom:GetKnowledgeBase",
-   "wisdom:TagResource"
+   "wisdom:RemoveKnowledgeBaseTemplateUri",
+   "wisdom:TagResource",
+   "wisdom:UntagResource",
+   "wisdom:UpdateKnowledgeBaseTemplateUri"
   ],
   "AWS::Wisdom::MessageTemplate": [
    "connect:DescribeRoutingProfile",
@@ -20802,6 +21664,7 @@
  "prefixes": {
   "AWS::ACMPCA": "acm-pca",
   "AWS::AIOps": "aiops",
+  "AWS::APIPortal": "apiportal",
   "AWS::APS": "aps",
   "AWS::ARCRegionSwitch": "arc-region-switch",
   "AWS::ARCZonalShift": "arc-zonal-shift",
@@ -20811,6 +21674,7 @@
   "AWS::AgentRegistry": "agent-registry",
   "AWS::AmazonMQ": "mq",
   "AWS::Amplify": "amplify",
+  "AWS::AmplifyGen3": "amplifygen3",
   "AWS::AmplifyUIBuilder": "amplifyuibuilder",
   "AWS::ApiGateway": "apigateway",
   "AWS::ApiGatewayV2": "apigateway",
@@ -20826,6 +21690,7 @@
   "AWS::ApplicationAutoScaling": "application-autoscaling",
   "AWS::ApplicationInsights": "applicationinsights",
   "AWS::ApplicationSignals": "application-signals",
+  "AWS::Assurance": "assurance",
   "AWS::Athena": "athena",
   "AWS::AuditManager": "auditmanager",
   "AWS::AutoScaling": "autoscaling",
@@ -20834,6 +21699,7 @@
   "AWS::BCM": "bcm-dashboards",
   "AWS::BCMDataExports": "bcm-data-exports",
   "AWS::Backup": "backup",
+  "AWS::BackupExternal": "backup-external",
   "AWS::BackupGateway": "backup-gateway",
   "AWS::Batch": "batch",
   "AWS::BcmPricingCalculator": "bcm-pricing-calculator",
@@ -20854,6 +21720,7 @@
   "AWS::CleanRooms": "cleanrooms",
   "AWS::CleanRoomsML": "cleanrooms-ml",
   "AWS::Cloud9": "cloud9",
+  "AWS::CloudExtensions": "cloudextensions",
   "AWS::CloudFormation": "cloudformation",
   "AWS::CloudFront": "cloudfront",
   "AWS::CloudHSM": "cloudhsm",
@@ -20877,6 +21744,7 @@
   "AWS::ConnectCampaigns": "connect-campaigns",
   "AWS::ConnectCampaignsV2": "connect-campaigns",
   "AWS::ControlTower": "controltower",
+  "AWS::CredentialBroker": "credentialbroker",
   "AWS::CustomerProfiles": "profile",
   "AWS::DAX": "dax",
   "AWS::DLM": "dlm",
@@ -20909,7 +21777,9 @@
   "AWS::ElastiCache": "elasticache",
   "AWS::ElasticBeanstalk": "elasticbeanstalk",
   "AWS::ElasticLoadBalancing": "elasticloadbalancing",
+  "AWS::ElasticLoadBalancingProxy": "elasticloadbalancing",
   "AWS::ElasticLoadBalancingV2": "elasticloadbalancing",
+  "AWS::Elasticsearch": "es",
   "AWS::ElementalInference": "elemental-inference",
   "AWS::EntityResolution": "entityresolution",
   "AWS::EventSchemas": "schemas",
@@ -21001,6 +21871,7 @@
   "AWS::ObservabilityAdmin": "observabilityadmin",
   "AWS::Omics": "omics",
   "AWS::OpenSearch": "es",
+  "AWS::OpenSearchMemory": "osm",
   "AWS::OpenSearchServerless": "aoss",
   "AWS::OpenSearchService": "es",
   "AWS::Organizations": "organizations",
