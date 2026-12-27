@@ -551,6 +551,14 @@ go install github.com/badmintoncryer/cfn-exec-policy@latest
 
 Or download a binary from Releases.
 
+To check that a binary from Releases was built by this repository (releases after v1.7.5):
+
+```sh
+gh attestation verify <file> --repo badmintoncryer/cfn-exec-policy
+```
+
+The npm packages carry provenance too; `npm audit signatures` checks it.
+
 ## License
 
 Apache-2.0
