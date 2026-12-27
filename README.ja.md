@@ -346,6 +346,14 @@ go install github.com/badmintoncryer/cfn-exec-policy@latest
 
 Releasesからバイナリをダウンロードすることもできます。
 
+Releasesのバイナリがこのリポジトリで作られたものかは、次のコマンドで確かめられます（v1.7.5より後の版）。
+
+```sh
+gh attestation verify <file> --repo badmintoncryer/cfn-exec-policy
+```
+
+npmのパッケージにも来歴（provenance）が付いていて、`npm audit signatures`で確かめられます。
+
 ## ライセンス
 
 Apache-2.0
