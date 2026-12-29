@@ -4711,6 +4711,24 @@
    "connect:UntagResource",
    "connect:UpdateAgentStatus"
   ],
+  "AWS::Connect::AnalyticsDashboard": [
+   "connect:CreateAnalyticsDashboard",
+   "connect:DeleteAnalyticsDashboard",
+   "connect:DescribeAnalyticsDashboard",
+   "connect:TagResource",
+   "connect:UntagResource",
+   "connect:UpdateAnalyticsDashboardContent",
+   "connect:UpdateAnalyticsDashboardMetadata"
+  ],
+  "AWS::Connect::AnalyticsWidget": [
+   "connect:CreateAnalyticsWidget",
+   "connect:DeleteAnalyticsWidget",
+   "connect:DescribeAnalyticsWidget",
+   "connect:TagResource",
+   "connect:UntagResource",
+   "connect:UpdateAnalyticsWidgetContent",
+   "connect:UpdateAnalyticsWidgetMetadata"
+  ],
   "AWS::Connect::ApprovedOrigin": [
    "connect:AssociateApprovedOrigin",
    "connect:DisassociateApprovedOrigin",
@@ -6733,8 +6751,10 @@
    "application-autoscaling:RegisterScalableTarget",
    "cloudwatch:PutMetricData",
    "dynamodb:BatchWriteItem",
+   "dynamodb:CreateGlobalTableWitness",
    "dynamodb:CreateTable",
    "dynamodb:CreateTableReplica",
+   "dynamodb:DeleteGlobalTableWitness",
    "dynamodb:DeleteItem",
    "dynamodb:DeleteResourcePolicy",
    "dynamodb:DeleteTable",
