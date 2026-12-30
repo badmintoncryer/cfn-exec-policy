@@ -4744,6 +4744,12 @@
    "connect:UpdateContactFlowContent",
    "connect:UpdateContactFlowMetadata"
   ],
+  "AWS::Connect::ContactFlowAlias": [
+   "connect:CreateContactFlowAlias",
+   "connect:DeleteContactFlowAlias",
+   "connect:DescribeContactFlowAlias",
+   "connect:UpdateContactFlowAlias"
+  ],
   "AWS::Connect::ContactFlowModule": [
    "connect:CreateContactFlowModule",
    "connect:DeleteContactFlowModule",
@@ -8309,7 +8315,8 @@
    "sso:PutApplicationAccessScope",
    "sso:PutApplicationAssignmentConfiguration",
    "sso:PutApplicationAuthenticationMethod",
-   "sso:PutApplicationGrant"
+   "sso:PutApplicationGrant",
+   "vpc-lattice:GetResourceConfiguration"
   ],
   "AWS::EKS::CertificateAuthority": [
    "eks:CreateCertificateAuthority",
