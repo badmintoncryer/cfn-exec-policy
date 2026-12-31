@@ -1615,14 +1615,6 @@
    "auditmanager:UpdateAssessmentStatus",
    "iam:PassRole"
   ],
-  "AWS::AuditManager::AssessmentFramework": [
-   "auditmanager:CreateAssessmentFramework",
-   "auditmanager:DeleteAssessmentFramework",
-   "auditmanager:GetAssessmentFramework",
-   "auditmanager:TagResource",
-   "auditmanager:UntagResource",
-   "auditmanager:UpdateAssessmentFramework"
-  ],
   "AWS::AutoScaling::AutoScalingGroup": [
    "autoscaling:AttachLoadBalancerTargetGroups",
    "autoscaling:AttachLoadBalancers",
@@ -7440,14 +7432,6 @@
    "ec2:DeleteTags",
    "ec2:DescribeRouteTables"
   ],
-  "AWS::EC2::SecondaryNetwork": [
-   "ec2:CreateSecondaryNetwork",
-   "ec2:CreateTags",
-   "ec2:DeleteSecondaryNetwork",
-   "ec2:DeleteTags",
-   "ec2:DescribeSecondaryNetworks",
-   "ec2:DescribeTags"
-  ],
   "AWS::EC2::SecurityGroup": [
    "ec2:AuthorizeSecurityGroupEgress",
    "ec2:AuthorizeSecurityGroupIngress",
@@ -12582,38 +12566,6 @@
    "license-manager-linux-subscriptions:RegisterSubscriptionProvider",
    "license-manager-linux-subscriptions:TagResource",
    "license-manager-linux-subscriptions:UntagResource"
-  ],
-  "AWS::LicenseManagerUserSubscriptions::LicenseServerEndpoint": [
-   "ds:AuthorizeApplication",
-   "ds:DescribeDirectories",
-   "ds:DescribeDomainControllers",
-   "ds:GetAuthorizedApplicationDetails",
-   "ds:UnauthorizeApplication",
-   "ec2:AuthorizeSecurityGroupIngress",
-   "ec2:CreateNetworkInterface",
-   "ec2:CreateNetworkInterfacePermission",
-   "ec2:CreateSecurityGroup",
-   "ec2:CreateTags",
-   "ec2:DeleteNetworkInterface",
-   "ec2:DescribeNetworkInterfaces",
-   "ec2:DescribeSubnets",
-   "ec2:DescribeVpcs",
-   "kms:Decrypt",
-   "license-manager-user-subscriptions:CreateLicenseServerEndpoint",
-   "license-manager-user-subscriptions:DeleteLicenseServerEndpoint",
-   "license-manager-user-subscriptions:ListLicenseServerEndpoints",
-   "license-manager-user-subscriptions:ListTagsForResource",
-   "license-manager-user-subscriptions:TagResource",
-   "license-manager-user-subscriptions:UntagResource",
-   "route53:AssociateVPCWithHostedZone",
-   "route53:ChangeResourceRecordSets",
-   "route53:CreateHostedZone",
-   "route53:DeleteHostedZone",
-   "route53:GetHostedZone",
-   "route53:ListHostedZonesByName",
-   "route53:ListHostedZonesByVPC",
-   "route53:ListResourceRecordSets",
-   "secretsmanager:GetSecretValue"
   ],
   "AWS::Lightsail::Alarm": [
    "lightsail:DeleteAlarm",
@@ -21862,7 +21814,6 @@
   "AWS::Lex": "lex",
   "AWS::LicenseManager": "license-manager",
   "AWS::LicenseManagerLinuxSubscriptions": "license-manager-linux-subscriptions",
-  "AWS::LicenseManagerUserSubscriptions": "route53",
   "AWS::Lightsail": "lightsail",
   "AWS::Location": "geo",
   "AWS::Logs": "logs",
